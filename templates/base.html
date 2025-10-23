@@ -3,6 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Sistema completo de gestão de produtos com controle de estoque">
+        <meta name="author" content="Sistema de Produtos">
         <title>{% block title %}Sistema de Produtos{% endblock %}</title>
         <style>
         * {
@@ -206,32 +208,469 @@
             border-radius: 5px;
             margin: 20px 0;
         }
+        
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        /* Melhorias de acessibilidade */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Focus indicators */
+        a:focus,
+        button:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+        
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 9999;
+        }
+        
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        /* Melhorias para tabelas responsivas */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .table-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .quantity-badge {
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .currency {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .empty-content {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-content h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .empty-content p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: #888;
+        }
+        
+        .empty-actions {
+            margin-top: 20px;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        /* Estilos para formulários */
+        .form-description {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .product-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .required-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .required-indicator {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .field-help {
+            display: block;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .btn-primary-action {
+            order: 1;
+        }
+        
+        .btn-secondary {
+            order: 2;
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .action-help {
+            order: 3;
+            color: #666;
+            font-size: 0.9em;
+            flex-basis: 100%;
+            margin-top: 10px;
+        }
+        
+        .form-tips {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .form-tips h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        
+        .form-tips ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .form-tips li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .form-tips li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* Responsividade para tabelas */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            
+            tr {
+                border: 1px solid #ccc;
+                margin-bottom: 10px;
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            td {
+                border: none;
+                position: relative;
+                padding-left: 35%;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+            
+            td:before {
+                content: attr(data-label) ": ";
+                position: absolute;
+                left: 6px;
+                width: 30%;
+                padding-right: 10px;
+                white-space: nowrap;
+                font-weight: bold;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .action-help {
+                order: 0;
+                margin-bottom: 15px;
+                text-align: center;
+            }
+        }
+        
+        /* Estilos específicos para página de compra */
+        .product-info {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .product-info h3 {
+            color: #495057;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+        
+        .product-details-list {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px 20px;
+            margin: 0;
+        }
+        
+        .product-details-list dt {
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .product-details-list dd {
+            margin: 0;
+        }
+        
+        .stock-info {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .stock-warning {
+            display: inline-block;
+            margin-left: 10px;
+            color: #ffc107;
+            font-size: 0.9em;
+        }
+        
+        .purchase-summary {
+            margin: 30px 0;
+        }
+        
+        .summary-list {
+            margin: 0;
+        }
+        
+        .preview-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .preview-item:last-child,
+        .total-item {
+            border-bottom: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: #f8f9fa;
+            margin: 10px -20px -20px -20px;
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .total-value {
+            color: #28a745;
+            font-size: 1.3em;
+        }
+        
+        .confirmation-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .confirmation-section h4 {
+            color: #495057;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .confirm-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .error-section {
+            margin: 30px 0;
+        }
+        
+        .error-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .error-actions {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .purchase-form-section {
+            margin: 30px 0;
+        }
+        
+        .purchase-form-section h3 {
+            color: #495057;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .quantity-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        /* Responsividade para compra */
+        @media (max-width: 768px) {
+            .product-details-list {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            
+            .product-details-list dt {
+                font-weight: bold;
+                margin-top: 15px;
+            }
+            
+            .product-details-list dt:first-child {
+                margin-top: 0;
+            }
+            
+            .preview-item {
+                grid-template-columns: 1fr;
+                gap: 5px;
+                text-align: left;
+            }
+            
+            .preview-item dt {
+                font-weight: bold;
+                color: #495057;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .confirm-form {
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
     </style>
     </head>
     <body>
+        <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+        
         <div class="container">
-            <header>
+            <header role="banner">
                 <h1>🛒 Sistema de Gestão de Produtos</h1>
-                <nav>
-                    <a href="{{ url_for('index') }}">📋 Lista de Produtos</a>
-                    <a href="{{ url_for('listar_alfabetica') }}">🔤 Ordem
-                        Alfabética</a>
-                    <a href="{{ url_for('adicionar_produto') }}">➕ Adicionar
-                        Produto</a>
+                <nav role="navigation" aria-label="Menu principal">
+                    <a href="{{ url_for('index') }}" 
+                       aria-label="Visualizar lista completa de produtos">
+                        📋 Lista de Produtos
+                    </a>
+                    <a href="{{ url_for('listar_alfabetica') }}" 
+                       aria-label="Visualizar produtos em ordem alfabética">
+                        🔤 Ordem Alfabética
+                    </a>
+                    <a href="{{ url_for('adicionar_produto') }}" 
+                       aria-label="Adicionar novo produto ao sistema">
+                        ➕ Adicionar Produto
+                    </a>
                 </nav>
             </header>
 
             {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-            <div class="flash-messages">
+            <section class="flash-messages" role="alert" aria-live="polite">
                 {% for category, message in messages %}
-                <div class="flash {{ category }}">{{ message }}</div>
+                <div class="flash {{ category }}" role="alert">{{ message }}</div>
                 {% endfor %}
-            </div>
+            </section>
             {% endif %}
             {% endwith %}
 
-            {% block content %}{% endblock %}
+            <main role="main" id="main-content">
+                {% block content %}{% endblock %}
+            </main>
+            
+            <footer role="contentinfo">
+                <p>&copy; 2024 Sistema de Gestão de Produtos. Desenvolvido com Flask.</p>
+            </footer>
         </div>
     </body>
 </html>

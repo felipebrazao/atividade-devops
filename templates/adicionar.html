@@ -3,28 +3,104 @@
 {% block title %}Adicionar Produto - Sistema de Produtos{% endblock %}
 
 {% block content %}
-<h2>➕ Adicionar Novo Produto</h2>
+<section aria-labelledby="form-title">
+    <header>
+        <h2 id="form-title">➕ Adicionar Novo Produto</h2>
+        <p class="form-description">
+            Preencha todas as informações obrigatórias para cadastrar um novo produto no sistema.
+        </p>
+    </header>
 
-<form method="POST" action="{{ url_for('adicionar_produto') }}">
-    <div class="form-group">
-        <label for="produto">Nome do Produto *</label>
-        <input type="text" id="produto" name="produto" required
-            placeholder="Ex: Notebook Dell">
+    <form method="POST" 
+          action="{{ url_for('adicionar_produto') }}" 
+          class="product-form"
+          novalidate
+          aria-labelledby="form-title">
+        
+        <fieldset>
+            <legend class="sr-only">Informações do produto</legend>
+            
+            <div class="form-group">
+                <label for="produto" class="required-label">
+                    Nome do Produto
+                    <span class="required-indicator" aria-label="obrigatório">*</span>
+                </label>
+                <input type="text" 
+                       id="produto" 
+                       name="produto" 
+                       required
+                       autocomplete="off"
+                       placeholder="Ex: Notebook Dell Inspiron 15"
+                       aria-describedby="produto-help"
+                       maxlength="100">
+                <small id="produto-help" class="field-help">
+                    Digite o nome completo do produto
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="quantidade" class="required-label">
+                    Quantidade em Estoque
+                    <span class="required-indicator" aria-label="obrigatório">*</span>
+                </label>
+                <input type="number" 
+                       id="quantidade" 
+                       name="quantidade" 
+                       required 
+                       min="0"
+                       max="9999"
+                       placeholder="Ex: 10"
+                       aria-describedby="quantidade-help">
+                <small id="quantidade-help" class="field-help">
+                    Quantidade inicial disponível no estoque
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="valor" class="required-label">
+                    Valor Unitário (R$)
+                    <span class="required-indicator" aria-label="obrigatório">*</span>
+                </label>
+                <input type="number" 
+                       id="valor" 
+                       name="valor" 
+                       required 
+                       min="0.01"
+                       max="999999.99"
+                       step="0.01" 
+                       placeholder="Ex: 2500.00"
+                       aria-describedby="valor-help">
+                <small id="valor-help" class="field-help">
+                    Preço unitário em reais (use ponto para decimais)
+                </small>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <button type="submit" 
+                    class="btn btn-success btn-primary-action"
+                    aria-describedby="submit-help">
+                ✅ Adicionar Produto
+            </button>
+            <a href="{{ url_for('index') }}" 
+               class="btn btn-secondary"
+               role="button"
+               aria-label="Cancelar e voltar para lista de produtos">
+                ❌ Cancelar
+            </a>
+            <small id="submit-help" class="action-help">
+                Clique para salvar o produto no sistema
+            </small>
+        </div>
+    </form>
+    
+    <div class="form-tips" role="complementary" aria-labelledby="tips-title">
+        <h3 id="tips-title">💡 Dicas</h3>
+        <ul>
+            <li>Use nomes descritivos para facilitar a identificação</li>
+            <li>Verifique se a quantidade está correta antes de salvar</li>
+            <li>O valor deve ser informado em reais (R$)</li>
+        </ul>
     </div>
-
-    <div class="form-group">
-        <label for="quantidade">Quantidade em Estoque *</label>
-        <input type="number" id="quantidade" name="quantidade" required min="0"
-            placeholder="Ex: 10">
-    </div>
-
-    <div class="form-group">
-        <label for="valor">Valor Unitário (R$) *</label>
-        <input type="number" id="valor" name="valor" required min="0.01"
-            step="0.01" placeholder="Ex: 2500.00">
-    </div>
-
-    <button type="submit" class="btn btn-success">✅ Adicionar Produto</button>
-    <a href="{{ url_for('index') }}" class="btn">❌ Cancelar</a>
-</form>
+</section>
 {% endblock %}

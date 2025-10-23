@@ -3,43 +3,76 @@
 {% block title %}Lista de Produtos - Sistema de Produtos{% endblock %}
 
 {% block content %}
-<h2>{% if ordenado %}📑 Produtos em Ordem Alfabética{% else %}📋 Lista de
-    Produtos{% endif %}</h2>
+<section aria-labelledby="page-title">
+    <header>
+        <h2 id="page-title">
+            {% if ordenado %}
+                📑 Produtos em Ordem Alfabética
+            {% else %}
+                📋 Lista de Produtos
+            {% endif %}
+        </h2>
+    </header>
 
-{% if produtos %}
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Produto</th>
-            <th>Quantidade</th>
-            <th>Valor Unitário</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for produto in produtos %}
-        <tr>
-            <td>{{ produto.id }}</td>
-            <td>{{ produto.produto }}</td>
-            <td>{{ produto.quantidade }}</td>
-            <td>R$ {{ "%.2f"|format(produto.valor) }}</td>
-            <td>
-                <a
-                    href="{{ url_for('comprar_produto', produto_id=produto.id) }}"
-                    class="btn btn-success">🛒 Comprar</a>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-{% else %}
-<div class="empty-state">
-    <h2>📦 Nenhum produto cadastrado</h2>
-    <p>Comece adicionando seu primeiro produto!</p>
-    <br>
-    <a href="{{ url_for('adicionar_produto') }}" class="btn">➕ Adicionar
-        Produto</a>
-</div>
-{% endif %}
+    {% if produtos %}
+    <div class="table-container" role="region" aria-label="Tabela de produtos">
+        <table role="table" aria-label="Lista de produtos disponíveis">
+            <caption class="sr-only">
+                Tabela com informações dos produtos incluindo ID, nome, quantidade em estoque, valor unitário e ações disponíveis
+            </caption>
+            <thead>
+                <tr>
+                    <th scope="col" abbr="Identificação">ID</th>
+                    <th scope="col" abbr="Nome">Produto</th>
+                    <th scope="col" abbr="Estoque">Quantidade</th>
+                    <th scope="col" abbr="Preço">Valor Unitário</th>
+                    <th scope="col" abbr="Operações">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td data-label="ID">{{ produto.id }}</td>
+                    <td data-label="Produto">
+                        <strong>{{ produto.produto }}</strong>
+                    </td>
+                    <td data-label="Quantidade">
+                        <span class="quantity-badge">{{ produto.quantidade }}</span>
+                        <span class="sr-only">unidades em estoque</span>
+                    </td>
+                    <td data-label="Valor Unitário">
+                        <span class="currency">R$ {{ "%.2f"|format(produto.valor) }}</span>
+                    </td>
+                    <td data-label="Ações">
+                        <a href="{{ url_for('comprar_produto', produto_id=produto.id) }}"
+                           class="btn btn-success"
+                           aria-label="Comprar {{ produto.produto }}">
+                            🛒 Comprar
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="table-summary" aria-live="polite">
+        <p>Total de produtos: <strong>{{ produtos|length }}</strong></p>
+    </div>
+    {% else %}
+    <section class="empty-state" role="region" aria-label="Estado vazio">
+        <div class="empty-content">
+            <h3>📦 Nenhum produto cadastrado</h3>
+            <p>Comece adicionando seu primeiro produto ao sistema!</p>
+            <div class="empty-actions">
+                <a href="{{ url_for('adicionar_produto') }}" 
+                   class="btn btn-primary"
+                   aria-label="Ir para página de adicionar produto">
+                    ➕ Adicionar Produto
+                </a>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</section>
 {% endblock %}
