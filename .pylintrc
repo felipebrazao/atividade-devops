@@ -1,0 +1,17 @@
+[MASTER]
+ignore=.venv,venv,env
+
+[MESSAGES CONTROL]
+disable=
+    C0111,  # missing-docstring
+    R0903,  # too-few-public-methods
+    C0103   # invalid-name
+
+[FORMAT]
+max-line-length=100
+
+[DESIGN]
+max-args=7
+max-locals=15
+max-returns=6
+max-branches=12

@@ -42,3 +42,18 @@ Thumbs.db
 
 # Environment variables
 .env
+
+# Test and Coverage
+htmlcov/
+.coverage
+coverage.xml
+.pytest_cache/
+.tox/
+
+# Quality Tools Reports
+pylint-report.txt
+bandit-report.json
+
+# Test files
+produtos_teste.json
+test_produtos.json
